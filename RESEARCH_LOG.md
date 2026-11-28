@@ -7,4 +7,8 @@
 - Proved the period-independent global rigidity estimate with coefficient `(1 - rho)/(1 + rho)^5`.
 - Formalized sharp uniform local spectra for periods four and six.
 - Checked periods 4, 6, 8, and 10 with exact rational arithmetic.
-- Open research targets are the global variable-coefficient finite-period sharp constant, the infinite-period quantitative limit, and the bridge to physical particle-chain energies.
+- Proved the exponential secant lower bound on bounded gap intervals and transferred rigidity to physical gap differences.
+- Proved the period-independent limit-transfer principle for normalized variation and energy.
+- Proved that the uniform finite-period candidate converges to `(1-rho)/(1+rho)^5` as the period tends to infinity.
+- Formalized the supporting-line summation step and the neutral-pair collision-affine reduction used in the Gaussian ground-state argument.
+- The global variable-coefficient finite-period sharp constant and the Gaussian analytic tangent and tail estimates remain open formalization targets.

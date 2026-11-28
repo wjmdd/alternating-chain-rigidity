@@ -30,4 +30,9 @@ roots = [
   "ImprovedGlobalStability",
   "PeriodicCycleCore",
   "PeriodicGlobalStability",
+  "PhysicalGapRigidity",
+  "InfiniteLimit",
+  "GaussianSupportingLine",
+  "GaussianCollisionAffine",
+  "SharpPeriodLimit",
 ]

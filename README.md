@@ -21,6 +21,16 @@ Lean proves
 
 Taking `G = ZMod n` and `a = 1` gives every positive finite period. The repository also contains exact quadratic-form identities and sharp uniform local spectral theorems for four and six sites.
 
+The current extension adds three research bridges. `PhysicalGapRigidity.lean`
+transfers the estimate from exponential variables `q_i` to physical gaps when
+`q_i = exp (-kappa * d_i)`. `InfiniteLimit.lean` proves the limit passage for
+period-independent coefficients once normalized variation and energy converge.
+`GaussianSupportingLine.lean` and `GaussianCollisionAffine.lean` formalize the
+supporting-line and neutral-pair algebra used by the Gaussian ground-state
+manuscript.
+`SharpPeriodLimit.lean` proves the infinite-period limit of the uniform local
+coefficient, namely `(1 - rho) / (1 + rho)^5`.
+
 The finite-period Fourier value
 
 ```text
@@ -36,13 +46,14 @@ Install the Lean toolchain declared in `lean/lean-toolchain`, then run from `lea
 
 ```bash
 lake exe cache get
-lake build PeriodicGlobalStability ImprovedGlobalStability SharpLocalStability SharpPeriodSix
+lake build PeriodicGlobalStability ImprovedGlobalStability SharpLocalStability SharpPeriodSix SharpPeriodLimit PhysicalGapRigidity InfiniteLimit GaussianSupportingLine GaussianCollisionAffine
 ```
 
 Run the independent exact-rational diagnostics from the repository root:
 
 ```bash
 python3 verification/verify_sharp_candidate.py
+python3 verification/verify_gaussian_ground_state.py
 ```
 
 ## Files
@@ -51,7 +62,14 @@ python3 verification/verify_sharp_candidate.py
 - `lean/PeriodicGlobalStability.lean` contains the arbitrary finite-cycle global rigidity theorem and the `ZMod n` wrapper.
 - `lean/SharpLocalStability.lean` contains the four-cycle local sharp spectrum and exact quadratic forms.
 - `lean/SharpPeriodSix.lean` contains the six-cycle local sharp spectrum.
+- `lean/PhysicalGapRigidity.lean` contains the exponential secant estimate and its physical-gap transfer.
+- `lean/InfiniteLimit.lean` contains the period-independent limit-transfer theorem.
+- `lean/GaussianSupportingLine.lean` contains the finite supporting-line summation engine.
+- `lean/GaussianCollisionAffine.lean` contains the collision-closure affine density reduction.
+- `lean/SharpPeriodLimit.lean` contains the exact cosine limit giving the infinite-period uniform coefficient.
 - `verification/verify_sharp_candidate.py` performs exact `Fraction` checks for periods 4, 6, 8, and 10.
+- `verification/verify_gaussian_ground_state.py` checks the rational Gaussian tangent, curvature, and threshold certificates used by the research manuscript.
 - `report/alternating_chain_sharp_stability_report.md` records the statement, proof scope, diagnostics, and limitations.
+- `report/further_research.md` records the new bridges and the remaining analytic obligations.
 
 The Lean files contain no `sorry`, `admit`, or user-added axioms. The verified declarations depend only on Lean's standard foundational axioms reported by `#print axioms`.
