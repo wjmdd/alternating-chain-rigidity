@@ -45,6 +45,9 @@ cycle excess `∑ (t_i - p_i)`, and proves it is strictly positive whenever
 `q_i` changes across one cycle step. This excess belongs to the exponential
 response model. It is not an identity for the full periodized Gaussian pair
 energy.
+The same file proves uniqueness of the cyclic response `p` under
+`0 ≤ q_i ≤ rho < 1`, so the recurrence defining `p` is a determined response
+field rather than an arbitrary auxiliary choice.
 
 The finite-period Fourier value
 
@@ -87,7 +90,7 @@ python3 verification/check_gaussian_bridge.py
 - `lean/GaussianCurvature.lean` contains the Gaussian derivative and both the convenient and sharp short-pair curvature proofs.
 - `verification/verify_sharp_candidate.py` performs exact `Fraction` checks for periods 4, 6, 8, and 10.
 - `verification/verify_gaussian_ground_state.py` checks the rational Gaussian tangent, curvature, and threshold certificates used by the research manuscript.
-- `verification/check_gaussian_bridge.py` reproduces the Gaussian four-site energy decrease and checks the separate exponential cycle excess on the same gap pattern.
+- `verification/check_gaussian_bridge.py` reproduces the Gaussian four-site energy decrease, checks the separate exponential cycle excess on the same gap pattern, and sweeps five values of `kappa`.
 - `report/alternating_chain_sharp_stability_report.md` records the statement, proof scope, diagnostics, and limitations.
 - `report/further_research.md` records the new bridges and the remaining analytic obligations.
 

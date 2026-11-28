@@ -25,7 +25,7 @@ def solve(matrix, rhs):
     return [matrix[row][-1] for row in range(size)]
 
 
-def exponential_response_excess(gaps, kappa=1.0):
+def exponential_response_values(gaps, kappa=1.0):
     q = [exp(-kappa * gap) for gap in gaps]
     t = [(1.0 - value) / (1.0 + value) for value in q]
     size = len(q)
@@ -33,7 +33,13 @@ def exponential_response_excess(gaps, kappa=1.0):
     for row in range(size):
         matrix[row][(row + 1) % size] += q[row]
     p = solve(matrix, [1.0 - value for value in q])
-    return sum(t[row] - p[row] for row in range(size))
+    excess = sum(t[row] - p[row] for row in range(size))
+    variation = sum((q[row] - q[(row + 1) % size]) ** 2 for row in range(size))
+    return excess, variation
+
+
+def exponential_response_excess(gaps, kappa=1.0):
+    return exponential_response_values(gaps, kappa)[0]
 
 
 def gaussian_energy(points, period, parameter=0.25):
@@ -62,6 +68,18 @@ def main():
     print(f"Gaussian displaced energy: {displaced_energy:.15f}")
     print(f"Gaussian energy change:    {displaced_energy - uniform_energy:.15f}")
     print(f"Exponential cycle excess:  {response_excess:.15f}")
+    print("Response sweep (kappa, G, V, G/V, c4):")
+    for kappa in (0.1, 0.5, 1.0, 2.0, 5.0):
+        excess, variation = exponential_response_values(
+            [1.5, 0.5, 0.5, 1.5], kappa
+        )
+        rho = exp(-kappa / 2.0)
+        candidate = (1.0 - rho) / ((1.0 + rho) ** 3 * (1.0 + rho * rho))
+        assert excess > 0.0 and excess / variation > candidate
+        print(
+            f"  {kappa:4.1f} {excess: .8f} {variation: .8f}"
+            f" {excess / variation: .8f} {candidate: .8f}"
+        )
 
 
 if __name__ == "__main__":

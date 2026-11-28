@@ -22,6 +22,53 @@ set_option maxHeartbeats 20000000
 
 variable {G : Type*} [Fintype G] [AddCommGroup G]
 
+theorem finite_cycle_response_unique
+    (a : G) (rho : ℝ) (q p p' : G → ℝ)
+    (hrho : rho < 1)
+    (hq : ∀ i, 0 ≤ q i) (hqr : ∀ i, q i ≤ rho)
+    (hp : ∀ i, p i + q i * p (i + a) = 1 - q i)
+    (hp' : ∀ i, p' i + q i * p' (i + a) = 1 - q i) :
+    p = p' := by
+  classical
+  let d : G → ℝ := fun i ↦ p i - p' i
+  have hrho0 : 0 ≤ rho := by linarith [hq (0 : G), hqr (0 : G)]
+  have hrec : ∀ i, d i = -q i * d (i + a) := by
+    intro i
+    dsimp [d]
+    linear_combination hp i - hp' i
+  have hq_sq : ∀ i, q i^2 ≤ rho^2 := by
+    intro i
+    have hprod : 0 ≤ (rho - q i) * (rho + q i) := by
+      exact mul_nonneg (sub_nonneg.mpr (hqr i)) (by linarith [hrho0, hq i])
+    nlinarith
+  have hterm : ∀ i, d i^2 ≤ rho^2 * d (i + a)^2 := by
+    intro i
+    calc
+      d i^2 = (-q i * d (i + a))^2 := by rw [hrec i]
+      _ = q i^2 * d (i + a)^2 := by ring
+      _ ≤ rho^2 * d (i + a)^2 :=
+        mul_le_mul_of_nonneg_right (hq_sq i) (sq_nonneg _)
+  have hsum : ∑ i, d i^2 ≤ rho^2 * ∑ i, d i^2 := by
+    calc
+      ∑ i, d i^2 ≤ ∑ i, rho^2 * d (i + a)^2 :=
+        Finset.sum_le_sum (fun i hi ↦ hterm i)
+      _ = rho^2 * ∑ i, d (i + a)^2 := by rw [Finset.mul_sum]
+      _ = rho^2 * ∑ i, d i^2 := by
+        rw [finite_cycle_sum_shift a (fun i ↦ d i^2)]
+  have hsum_nonneg : 0 ≤ ∑ i, d i^2 :=
+    Finset.sum_nonneg (fun i hi ↦ sq_nonneg (d i))
+  have hrho_sq : rho^2 < 1 := by nlinarith
+  have hzero : ∑ i, d i^2 = 0 := by nlinarith [hsum]
+  have hdzero : ∀ i, d i = 0 := by
+    intro i
+    have htermzero := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun j hj ↦ sq_nonneg (d j))).mp hzero i (Finset.mem_univ i)
+    exact sq_eq_zero_iff.mp htermzero
+  funext i
+  have hi := hdzero i
+  dsimp [d] at hi
+  linarith
+
 theorem finite_cycle_energy_nonneg
     (a : G) (rho : ℝ) (q t p : G → ℝ)
     (hrho : rho < 1)

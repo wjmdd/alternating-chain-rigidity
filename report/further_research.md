@@ -43,6 +43,24 @@ Combining this bound with the period-independent cycle estimate gives
 \le (1+\rho)^5\sum_i(t_i-p_i).
 \]
 
+The response variable has a physical origin in the periodized exponential
+interaction. For a gap sequence `d_i`, set `q_i=exp(-κ d_i)` and define the
+alternating forward tail
+
+\[
+p_i=1+2\sum_{m\ge1}(-1)^m\prod_{\ell=0}^{m-1}q_{i+\ell}.
+\]
+
+Regrouping the periodic geometric tail gives
+`p_i + q_i p_{i+a} = 1-q_i`. In the standard signed-chain convention the
+exponential energy is `1 - (1/N)∑ p_i`, while the local gap baseline is
+`1 - (1/N)∑ t_i` with `t_i=tanh(κd_i/2)`. Thus the Lean quantity satisfies
+`∑(t_i-p_i) = N` times the gapwise energy remainder. The new theorem
+`finite_cycle_response_unique` proves that this cyclic response is unique when
+`0 ≤ q_i ≤ rho < 1`.
+The recurrence and this energy normalization are stated in the upstream
+[exponential stability note](https://github.com/xiujiang4/alternating-particle-chains/blob/main/notes/chain-stability.md).
+
 The result is in `lean/PhysicalGapRigidity.lean`. It separates the analytic
 secant estimate from the finite-cycle algebra, so another interaction kernel can
 reuse the same rigidity proof when it supplies its own lower secant slope.
@@ -59,7 +77,9 @@ not a counterexample to the exponential rigidity theorem. For the gaps
 decreases. The Lean theorem `finite_cycle_energy_pos_of_step_variation` also
 shows that any nonconstant step variation makes the exponential cycle excess
 strictly positive under the response hypotheses. The two quantities answer
-different variational questions.
+different variational questions. The independent sweep `κ∈{0.1,0.5,1,2,5}`
+keeps `G>0` and gives `G/V` above the four-cycle candidate in every tested
+case. This is a robustness diagnostic, not a proof of the global sharp bound.
 
 ## 2. Infinite-period local coefficient and transfer
 
