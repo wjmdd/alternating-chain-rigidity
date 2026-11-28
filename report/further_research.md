@@ -70,6 +70,14 @@ c_n(\rho)=\frac{1-\rho}{(1+\rho)^3
   (1+2\rho\cos(2\pi/n)+\rho^2)},
 \]
 
+The new file `lean/UniformMode.lean` isolates the algebra behind this formula.
+For any finite cycle and any real mode satisfying
+`x(i-a)+x(i+a)=2c x(i)`, the response square is exactly multiplied by
+`1+2ρc+ρ²`. The same file lifts this identity to the exact linearized
+energy-to-variation quotient. The four- and six-site results are concrete
+sum-of-squares instances, while the trigonometric construction of such modes
+for arbitrary `n` remains the next formal step.
+
 Lean proves directly that
 
 \[

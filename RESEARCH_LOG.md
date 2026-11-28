@@ -10,6 +10,7 @@
 - Proved the exponential secant lower bound on bounded gap intervals and transferred rigidity to physical gap differences.
 - Proved the period-independent limit-transfer principle for normalized variation and energy.
 - Proved that the uniform finite-period candidate converges to `(1-rho)/(1+rho)^5` as the period tends to infinity.
+- Abstracted the four- and six-site Fourier calculation into a finite-cycle uniform-mode identity with multiplier `1 + 2 q c + q^2`.
 - Formalized the supporting-line summation step and the neutral-pair collision-affine reduction used in the Gaussian ground-state argument.
 - Formalized the Gaussian second-derivative identity and the bound `2 g''(d) ≤ -3/2` for `0 ≤ d ≤ 1/2`.
 - Proved the sharper Lean bound `2 g''(d) ≤ -2 exp(-1/4)` on the same interval, recorded the nonnegativity of the exponential cycle excess, and proved strict positivity whenever a step changes `q`.

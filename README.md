@@ -30,6 +30,10 @@ supporting-line and neutral-pair algebra used by the Gaussian ground-state
 manuscript.
 `SharpPeriodLimit.lean` proves the infinite-period limit of the uniform local
 coefficient, namely `(1 - rho) / (1 + rho)^5`.
+`UniformMode.lean` proves the general finite-cycle second-neighbour identity
+behind the four- and six-site sharp modes. It isolates the exact multiplier
+`1 + 2 * q * c + q^2` before a trigonometric mode is instantiated, and lifts
+it to the exact linearized energy-to-variation quotient.
 `GaussianCurvature.lean` proves the exact Gaussian second-derivative formula
 and two short-pair curvature bounds used by the collision argument. The
 original `-3/2` bound is retained for compatibility, and
@@ -57,7 +61,7 @@ Install the Lean toolchain declared in `lean/lean-toolchain`, then run from `lea
 
 ```bash
 lake exe cache get
-lake build PeriodicGlobalStability ImprovedGlobalStability SharpLocalStability SharpPeriodSix SharpPeriodLimit PhysicalGapRigidity InfiniteLimit GaussianSupportingLine GaussianCollisionAffine GaussianCurvature
+lake build PeriodicGlobalStability ImprovedGlobalStability SharpLocalStability SharpPeriodSix SharpPeriodLimit UniformMode PhysicalGapRigidity InfiniteLimit GaussianSupportingLine GaussianCollisionAffine GaussianCurvature
 ```
 
 Run the independent exact-rational diagnostics from the repository root:
@@ -79,6 +83,7 @@ python3 verification/check_gaussian_bridge.py
 - `lean/GaussianSupportingLine.lean` contains the finite supporting-line summation engine.
 - `lean/GaussianCollisionAffine.lean` contains the collision-closure affine density reduction.
 - `lean/SharpPeriodLimit.lean` contains the exact cosine limit giving the infinite-period uniform coefficient.
+- `lean/UniformMode.lean` contains the finite-cycle uniform-mode quadratic identity.
 - `lean/GaussianCurvature.lean` contains the Gaussian derivative and both the convenient and sharp short-pair curvature proofs.
 - `verification/verify_sharp_candidate.py` performs exact `Fraction` checks for periods 4, 6, 8, and 10.
 - `verification/verify_gaussian_ground_state.py` checks the rational Gaussian tangent, curvature, and threshold certificates used by the research manuscript.

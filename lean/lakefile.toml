@@ -36,4 +36,5 @@ roots = [
   "GaussianCollisionAffine",
   "GaussianCurvature",
   "SharpPeriodLimit",
+  "UniformMode",
 ]
