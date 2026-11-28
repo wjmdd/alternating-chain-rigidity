@@ -30,6 +30,8 @@ supporting-line and neutral-pair algebra used by the Gaussian ground-state
 manuscript.
 `SharpPeriodLimit.lean` proves the infinite-period limit of the uniform local
 coefficient, namely `(1 - rho) / (1 + rho)^5`.
+`GaussianCurvature.lean` proves the exact Gaussian second-derivative formula
+and the certified short-pair curvature bound used by the collision argument.
 
 The finite-period Fourier value
 
@@ -46,7 +48,7 @@ Install the Lean toolchain declared in `lean/lean-toolchain`, then run from `lea
 
 ```bash
 lake exe cache get
-lake build PeriodicGlobalStability ImprovedGlobalStability SharpLocalStability SharpPeriodSix SharpPeriodLimit PhysicalGapRigidity InfiniteLimit GaussianSupportingLine GaussianCollisionAffine
+lake build PeriodicGlobalStability ImprovedGlobalStability SharpLocalStability SharpPeriodSix SharpPeriodLimit PhysicalGapRigidity InfiniteLimit GaussianSupportingLine GaussianCollisionAffine GaussianCurvature
 ```
 
 Run the independent exact-rational diagnostics from the repository root:
@@ -67,6 +69,7 @@ python3 verification/verify_gaussian_ground_state.py
 - `lean/GaussianSupportingLine.lean` contains the finite supporting-line summation engine.
 - `lean/GaussianCollisionAffine.lean` contains the collision-closure affine density reduction.
 - `lean/SharpPeriodLimit.lean` contains the exact cosine limit giving the infinite-period uniform coefficient.
+- `lean/GaussianCurvature.lean` contains the Gaussian derivative and short-pair curvature proof.
 - `verification/verify_sharp_candidate.py` performs exact `Fraction` checks for periods 4, 6, 8, and 10.
 - `verification/verify_gaussian_ground_state.py` checks the rational Gaussian tangent, curvature, and threshold certificates used by the research manuscript.
 - `report/alternating_chain_sharp_stability_report.md` records the statement, proof scope, diagnostics, and limitations.

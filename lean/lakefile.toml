@@ -34,5 +34,6 @@ roots = [
   "InfiniteLimit",
   "GaussianSupportingLine",
   "GaussianCollisionAffine",
+  "GaussianCurvature",
   "SharpPeriodLimit",
 ]

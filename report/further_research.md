@@ -72,6 +72,18 @@ problem and remains an input to this theorem. The formal bridge is in
 
 ## 3. Gaussian supporting-line mechanism
 
+The kernel calculation needed before the global pair argument is also
+formalized. For `g(x)=exp(-x^2)`, Lean proves
+
+\[
+g''(x)=(4x^2-2)e^{-x^2},
+\qquad 2g''(d)\le-\frac32\quad(0\le d\le\tfrac12).
+\]
+
+This is in `lean/GaussianCurvature.lean`. The periodic-image correction and
+the interactions with the rest of the chain still require separate tail
+estimates.
+
 Suppose a finite residual chain has mean gap `s`, and its energy decomposes as
 
 \[
