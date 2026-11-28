@@ -22,6 +22,29 @@ set_option maxHeartbeats 20000000
 
 variable {G : Type*} [Fintype G] [AddCommGroup G]
 
+theorem finite_cycle_energy_nonneg
+    (a : G) (rho : ℝ) (q t p : G → ℝ)
+    (hrho : rho < 1)
+    (hq : ∀ i, 0 ≤ q i) (hqr : ∀ i, q i ≤ rho)
+    (ht : ∀ i, (1 + q i) * t i = 1 - q i)
+    (hp : ∀ i, p i + q i * p (i + a) = 1 - q i) :
+    0 ≤ ∑ i, (t i - p i) := by
+  classical
+  have ht0 : ∀ i, 0 ≤ t i := by
+    intro i
+    have hden : 0 < 1 + q i := by linarith [hq i]
+    have hnum : 0 ≤ 1 - q i := by linarith [hqr i, hrho]
+    have hmul : 0 ≤ (1 + q i) * t i := by
+      rw [ht i]
+      exact hnum
+    nlinarith
+  have hid := finite_cycle_identity a q t p
+    (fun i ↦ by linarith [hq i]) ht hp
+  have hsum : 0 ≤ ∑ i, t i * (p i - p (i + a))^2 := by
+    exact Finset.sum_nonneg (fun i hi ↦
+      mul_nonneg (ht0 i) (sq_nonneg _))
+  nlinarith [hid]
+
 theorem finite_cycle_quantitative_rigidity_improved
     (a : G) (rho : ℝ) (q t p : G → ℝ)
     (hrho : rho < 1)

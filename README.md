@@ -31,7 +31,14 @@ manuscript.
 `SharpPeriodLimit.lean` proves the infinite-period limit of the uniform local
 coefficient, namely `(1 - rho) / (1 + rho)^5`.
 `GaussianCurvature.lean` proves the exact Gaussian second-derivative formula
-and the certified short-pair curvature bound used by the collision argument.
+and two short-pair curvature bounds used by the collision argument. The
+original `-3/2` bound is retained for compatibility, and
+`gaussian_short_pair_curvature_sharp` proves the sharper endpoint constant
+`-2 * exp (-1/4)` on the same interval `0 ≤ d ≤ 1/2`.
+
+`PeriodicGlobalStability.lean` also records the nonnegativity of the algebraic
+cycle excess `∑ (t_i - p_i)`. This excess belongs to the exponential response
+model. It is not an identity for the full periodized Gaussian pair energy.
 
 The finite-period Fourier value
 
@@ -56,12 +63,13 @@ Run the independent exact-rational diagnostics from the repository root:
 ```bash
 python3 verification/verify_sharp_candidate.py
 python3 verification/verify_gaussian_ground_state.py
+python3 verification/check_gaussian_bridge.py
 ```
 
 ## Files
 
 - `lean/PeriodicCycleCore.lean` contains the arbitrary finite-cycle identities and response-operator bound.
-- `lean/PeriodicGlobalStability.lean` contains the arbitrary finite-cycle global rigidity theorem and the `ZMod n` wrapper.
+- `lean/PeriodicGlobalStability.lean` contains the nonnegative cycle-excess theorem, the arbitrary finite-cycle global rigidity theorem, and the `ZMod n` wrapper.
 - `lean/SharpLocalStability.lean` contains the four-cycle local sharp spectrum and exact quadratic forms.
 - `lean/SharpPeriodSix.lean` contains the six-cycle local sharp spectrum.
 - `lean/PhysicalGapRigidity.lean` contains the exponential secant estimate and its physical-gap transfer.
@@ -69,9 +77,10 @@ python3 verification/verify_gaussian_ground_state.py
 - `lean/GaussianSupportingLine.lean` contains the finite supporting-line summation engine.
 - `lean/GaussianCollisionAffine.lean` contains the collision-closure affine density reduction.
 - `lean/SharpPeriodLimit.lean` contains the exact cosine limit giving the infinite-period uniform coefficient.
-- `lean/GaussianCurvature.lean` contains the Gaussian derivative and short-pair curvature proof.
+- `lean/GaussianCurvature.lean` contains the Gaussian derivative and both the convenient and sharp short-pair curvature proofs.
 - `verification/verify_sharp_candidate.py` performs exact `Fraction` checks for periods 4, 6, 8, and 10.
 - `verification/verify_gaussian_ground_state.py` checks the rational Gaussian tangent, curvature, and threshold certificates used by the research manuscript.
+- `verification/check_gaussian_bridge.py` reproduces the Gaussian four-site energy decrease and checks the separate exponential cycle excess on the same gap pattern.
 - `report/alternating_chain_sharp_stability_report.md` records the statement, proof scope, diagnostics, and limitations.
 - `report/further_research.md` records the new bridges and the remaining analytic obligations.
 

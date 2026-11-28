@@ -84,4 +84,40 @@ theorem gaussian_short_pair_curvature
     nlinarith
   nlinarith [hprod, hprod0]
 
+/- The constant above is convenient for the collision argument, but the
+   exact endpoint value on this interval is stronger.  The proof uses only
+   monotonicity of `exp` and the elementary bounds
+   `1 ≤ 2 - 4 d^2` and `d^2 ≤ 1/4`. -/
+theorem gaussian_short_pair_curvature_sharp
+    (d : ℝ) (hd0 : 0 ≤ d) (hd1 : d ≤ (1/2 : ℝ)) :
+    2 * deriv (deriv gaussianPotential) d ≤
+      -(2 * Real.exp (-(1/4 : ℝ))) := by
+  rw [gaussian_second_derivative]
+  have hd2 : d^2 ≤ (1/4 : ℝ) := by
+    nlinarith [sq_nonneg (d - (1/2 : ℝ))]
+  have hexp : Real.exp (-(1/4 : ℝ)) ≤ Real.exp (-d^2) := by
+    apply Real.exp_le_exp.mpr
+    nlinarith
+  have hcoef : (1 : ℝ) ≤ 2 - 4*d^2 := by
+    nlinarith [hd2]
+  have hprod :
+      (2 - 4*d^2) * Real.exp (-(1/4 : ℝ)) ≤
+        (2 - 4*d^2) * Real.exp (-d^2) :=
+    mul_le_mul_of_nonneg_left hexp (by linarith)
+  have hcoefprod :
+      Real.exp (-(1/4 : ℝ)) ≤
+        (2 - 4*d^2) * Real.exp (-(1/4 : ℝ)) := by
+    have h := mul_le_mul_of_nonneg_right hcoef
+      (Real.exp_pos (-(1/4 : ℝ))).le
+    simpa using h
+  have hnegprod := mul_le_mul_of_nonpos_left hprod
+    (by norm_num : (-2 : ℝ) ≤ 0)
+  have hnegcoef := mul_le_mul_of_nonpos_left hcoefprod
+    (by norm_num : (-2 : ℝ) ≤ 0)
+  calc
+    2 * ((4*d^2 - 2) * Real.exp (-d^2)) =
+        -2 * ((2 - 4*d^2) * Real.exp (-d^2)) := by ring
+    _ ≤ -2 * ((2 - 4*d^2) * Real.exp (-(1/4 : ℝ))) := hnegprod
+    _ ≤ -(2 * Real.exp (-(1/4 : ℝ))) := by simpa [mul_assoc] using hnegcoef
+
 end AlternatingChains

@@ -5,6 +5,20 @@ theorem listed as Lean-verified below compiles without `sorry`, `admit`, or
 user-added axioms. The analytic hypotheses are stated explicitly so that the
 formal result is not confused with a numerical check.
 
+## 0. Literature and problem status
+
+The public problem used for positioning is Conjecture 2.7 of Bétermin,
+Knüpfer, and Nolte, which asks for universal optimality of the equidistant
+alternating chain for completely monotone profiles in the squared distance.
+The source is the 2020 version of their paper in *Journal of Statistical
+Physics*, available at [arXiv:1804.05743](https://arxiv.org/abs/1804.05743)
+and in its [HTML version](https://arxiv.org/html/1804.05743v3). A separate
+2025 paper studies the equidistant-to-bipartite transition in one-dimensional
+classical fluids, see [arXiv:2502.16639](https://arxiv.org/abs/2502.16639).
+The upstream GitHub manuscript is useful for reproducibility, but its own
+README labels it a research draft, so it is recorded here as an unpublished
+source rather than as a peer-reviewed reference.
+
 ## 1. Physical gap variables
 
 The cycle theorem is naturally written for
@@ -32,6 +46,17 @@ Combining this bound with the period-independent cycle estimate gives
 The result is in `lean/PhysicalGapRigidity.lean`. It separates the analytic
 secant estimate from the finite-cycle algebra, so another interaction kernel can
 reuse the same rigidity proof when it supplies its own lower secant slope.
+
+This bridge has a precise scope. It controls the exponential response model
+whose variables satisfy `q_i = exp (-κ d_i)`. The full Gaussian chain uses pair
+distances and the kernel `exp (-r^2)`, including sums of several consecutive
+gaps. Substituting `q_i = exp (-κ d_i)` into the response equations therefore
+does not identify the cycle excess `∑ (t_i-p_i)` with the Gaussian pair energy.
+The Gaussian four-site deformation in the upstream manuscript is consequently
+not a counterexample to the exponential rigidity theorem. For the gaps
+`(3/2,1/2,1/2,3/2)` at `κ=1`, an independent solve gives
+`∑ (t_i-p_i) ≈ 0.0465865915588 > 0`, while the separate Gaussian pair energy
+decreases. The two quantities answer different variational questions.
 
 ## 2. Infinite-period local coefficient and transfer
 
@@ -83,6 +108,15 @@ g''(x)=(4x^2-2)e^{-x^2},
 This is in `lean/GaussianCurvature.lean`. The periodic-image correction and
 the interactions with the rest of the chain still require separate tail
 estimates.
+
+On the same interval the new theorem also proves the sharper bound
+
+\[
+2g''(d)\le -2e^{-1/4},
+\]
+
+which is attained at the endpoint `d=1/2`. The global pair argument still
+needs its separate periodic-image and tail estimates.
 
 Suppose a finite residual chain has mean gap `s`, and its energy decomposes as
 
