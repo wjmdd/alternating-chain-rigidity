@@ -56,7 +56,10 @@ The Gaussian four-site deformation in the upstream manuscript is consequently
 not a counterexample to the exponential rigidity theorem. For the gaps
 `(3/2,1/2,1/2,3/2)` at `κ=1`, an independent solve gives
 `∑ (t_i-p_i) ≈ 0.0465865915588 > 0`, while the separate Gaussian pair energy
-decreases. The two quantities answer different variational questions.
+decreases. The Lean theorem `finite_cycle_energy_pos_of_step_variation` also
+shows that any nonconstant step variation makes the exponential cycle excess
+strictly positive under the response hypotheses. The two quantities answer
+different variational questions.
 
 ## 2. Infinite-period local coefficient and transfer
 

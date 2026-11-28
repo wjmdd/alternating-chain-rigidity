@@ -37,8 +37,10 @@ original `-3/2` bound is retained for compatibility, and
 `-2 * exp (-1/4)` on the same interval `0 ≤ d ≤ 1/2`.
 
 `PeriodicGlobalStability.lean` also records the nonnegativity of the algebraic
-cycle excess `∑ (t_i - p_i)`. This excess belongs to the exponential response
-model. It is not an identity for the full periodized Gaussian pair energy.
+cycle excess `∑ (t_i - p_i)`, and proves it is strictly positive whenever
+`q_i` changes across one cycle step. This excess belongs to the exponential
+response model. It is not an identity for the full periodized Gaussian pair
+energy.
 
 The finite-period Fourier value
 
