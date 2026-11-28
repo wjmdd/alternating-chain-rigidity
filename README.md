@@ -21,7 +21,7 @@ Lean proves
 
 Taking `G = ZMod n` and `a = 1` gives every positive finite period. The repository also contains exact quadratic-form identities and sharp uniform local spectral theorems for four and six sites.
 
-The current extension adds three research bridges. `PhysicalGapRigidity.lean`
+The current extension adds several research bridges. `PhysicalGapRigidity.lean`
 transfers the estimate from exponential variables `q_i` to physical gaps when
 `q_i = exp (-kappa * d_i)`. `InfiniteLimit.lean` proves the limit passage for
 period-independent coefficients once normalized variation and energy converge.
